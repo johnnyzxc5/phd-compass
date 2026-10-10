@@ -1,0 +1,21 @@
+# User profiles, evidence, credentials and exports are never release assets.
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite*
+*.db
+data/
+private/
+profiles/
+runs/
+backups/
+exports/
+dist/
+node_modules/
+.DS_Store
+Thumbs.db

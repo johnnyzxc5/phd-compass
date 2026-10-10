@@ -1,0 +1,1289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phd-compass:phd-research:2.1.0",
+  "$defs": {
+    "subject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "PERSON",
+            "GROUP",
+            "INSTITUTION",
+            "PAPER",
+            "OPPORTUNITY"
+          ]
+        },
+        "identity": {
+          "enum": [
+            "UNRESOLVED",
+            "RESOLVED",
+            "AMBIGUOUS"
+          ]
+        },
+        "identity_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{3,}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "identity",
+        "identity_claim_ids"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "area": {
+          "enum": [
+            "IDENTITY",
+            "SCIENCE",
+            "ENVIRONMENT",
+            "OPPORTUNITY",
+            "PRACTICAL"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "public_research": {
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "OPEN",
+            "ANSWERED",
+            "UNRESOLVED",
+            "NOT_PUBLIC",
+            "DEFERRED"
+          ]
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{3,}$"
+          },
+          "uniqueItems": true
+        },
+        "next_evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "NOT_SEARCHED",
+            "SAMPLED",
+            "PARTIAL",
+            "COMPLETE_IN_DECLARED_SCOPE"
+          ]
+        },
+        "search_scope": {
+          "type": "string"
+        },
+        "pending_cursors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "closure_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "subject_id",
+        "area",
+        "question",
+        "decision_effect",
+        "public_research",
+        "state",
+        "claim_ids",
+        "next_evidence",
+        "coverage",
+        "search_scope",
+        "pending_cursors",
+        "closure_reason"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "question_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "kind": {
+          "enum": [
+            "SEARCH",
+            "READ"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "PENDING",
+            "OK",
+            "FAILED",
+            "INTERRUPTED"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "capture_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capture_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "question_id",
+        "kind",
+        "target",
+        "tool",
+        "started_at",
+        "ended_at",
+        "outcome",
+        "note",
+        "capture_path",
+        "capture_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "final_url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "enum": [
+            "OFFICIAL",
+            "SCHOLARLY_PRIMARY",
+            "REGISTRY",
+            "AUTHOR_PAGE",
+            "SECONDARY",
+            "SEARCH"
+          ]
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capture": {
+          "enum": [
+            "HTTP_BYTES",
+            "TOOL_CAPTURE",
+            "DERIVED_TEXT"
+          ]
+        },
+        "receipt_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "derived_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z][0-9]{3,}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reused_from_run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "content_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "text_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date_basis": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "enum": [
+                "ARXIV",
+                "CROSSREF",
+                "NONE"
+              ]
+            },
+            "identifier": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "authors": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "published": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "updated": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "venue": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "provider",
+            "identifier",
+            "title",
+            "authors",
+            "published",
+            "updated",
+            "venue",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "action_id",
+        "url",
+        "final_url",
+        "title",
+        "authority",
+        "captured_at",
+        "capture",
+        "content_type",
+        "raw_path",
+        "raw_sha256",
+        "text_path",
+        "text_sha256",
+        "content_date",
+        "date_basis",
+        "metadata"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "enum": [
+            "SUPPORTS",
+            "CONTRADICTS",
+            "CONTEXT"
+          ]
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "time_scope": {
+          "enum": [
+            "CURRENT",
+            "HISTORICAL",
+            "UNSPECIFIED"
+          ]
+        }
+      },
+      "required": [
+        "source_id",
+        "quote",
+        "locator",
+        "relation",
+        "subject_id",
+        "time_scope"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "SUPPORTED",
+            "PARTIAL",
+            "CONTRADICTED",
+            "CONFLICTED",
+            "UNRESOLVED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missing_evidence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "receipt_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reused_from_run_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "missing_evidence",
+        "input_hash",
+        "reviewed_at"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "question_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{3,}$"
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "OBSERVATION",
+            "INFERENCE",
+            "UNKNOWN"
+          ]
+        },
+        "claim_type": {
+          "enum": [
+            "IDENTITY",
+            "CURRENT_ROLE",
+            "METHOD",
+            "GUARANTEE",
+            "AUTHORSHIP",
+            "PERSONAL_CONTRIBUTION",
+            "TRAJECTORY",
+            "PLATFORM",
+            "ACCESS",
+            "VACANCY",
+            "FUNDING",
+            "ELIGIBILITY",
+            "FIT",
+            "OTHER",
+            "SUPERVISION",
+            "RELEVANCE"
+          ]
+        },
+        "route": {
+          "enum": [
+            "EXPERTISE_TO_NEW_METHOD",
+            "METHOD_TO_NEW_DOMAIN",
+            "DOMAIN_TO_NEW_METHOD",
+            "INTEGRATED_BRIDGE",
+            "DIRECT_CONTINUITY",
+            "ADJACENT_METHODOLOGY",
+            null
+          ]
+        },
+        "status": {
+          "enum": [
+            "SUPPORTED",
+            "PARTIAL",
+            "CONTRADICTED",
+            "CONFLICTED",
+            "UNRESOLVED"
+          ]
+        },
+        "time_scope": {
+          "enum": [
+            "CURRENT",
+            "HISTORICAL",
+            "UNSPECIFIED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "premise_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{3,}$"
+          },
+          "uniqueItems": true
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/review"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "question_id",
+        "subject_id",
+        "proposition",
+        "kind",
+        "claim_type",
+        "status",
+        "time_scope",
+        "evidence",
+        "premise_ids",
+        "uncertainty",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "CURRENT_USER_INSTRUCTION",
+            "RUN_LOCAL_USER_INSTRUCTION"
+          ]
+        },
+        "user_instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recorded_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "excluded_country_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "restricted_region_country_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "allowed_region_institutions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "override_instruction": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "user_instruction",
+        "recorded_on",
+        "excluded_country_codes",
+        "restricted_region_country_codes",
+        "allowed_region_institutions",
+        "override_instruction"
+      ],
+      "additionalProperties": false
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "country_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location_claim_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z][0-9]{3,}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "REVIEWED_CLAIM",
+            "USER_EXPLICIT",
+            "UNRESOLVED"
+          ]
+        },
+        "user_location_statement": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "country_code",
+        "institution",
+        "location_claim_id",
+        "basis",
+        "user_location_statement"
+      ],
+      "additionalProperties": false
+    },
+    "geography": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ALLOWED",
+            "BLOCKED",
+            "UNRESOLVED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "policy_hash"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "scientific_relevance": {
+          "enum": [
+            "RELEVANT",
+            "PLAUSIBLE_RELEVANCE",
+            "REFERENCE_ONLY",
+            "NOT_RELEVANT",
+            "UNRESOLVED"
+          ]
+        },
+        "relevance_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{3,}$"
+          },
+          "uniqueItems": true
+        },
+        "supervision": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "CURRENTLY_SUPERVISES_PHD",
+                "SUPERVISION_PLAUSIBLE",
+                "SUPERVISION_UNVERIFIED",
+                "NOT_A_PHD_SUPERVISOR",
+                "UNKNOWN"
+              ]
+            },
+            "claim_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][0-9]{3,}$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "claim_ids"
+          ],
+          "additionalProperties": false
+        },
+        "opportunity": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "OPEN_PHD_VACANCY",
+                "KNOWN_FUNDING_ROUTE",
+                "GENERAL_APPLICATION_ROUTE",
+                "NO_PUBLIC_VACANCY_FOUND",
+                "NOT_CHECKED",
+                "UNKNOWN"
+              ]
+            },
+            "claim_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][0-9]{3,}$"
+              },
+              "uniqueItems": true
+            },
+            "question_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][0-9]{3,}$"
+              },
+              "uniqueItems": true
+            },
+            "funding_status": {
+              "enum": [
+                "CONFIRMED",
+                "NOT_CHECKED",
+                "UNKNOWN"
+              ]
+            },
+            "funding_claim_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][0-9]{3,}$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "claim_ids",
+            "question_ids",
+            "funding_status",
+            "funding_claim_ids"
+          ],
+          "additionalProperties": false
+        },
+        "outreach_readiness": {
+          "enum": [
+            "CONTACT_READY",
+            "DEEPEN_SCIENCE_FIRST",
+            "VERIFY_SUPERVISION_FIRST",
+            "VERIFY_IDENTITY_FIRST",
+            "VERIFY_DESTINATION_FIRST",
+            "KEEP_ON_RADAR",
+            "DO_NOT_CONTACT"
+          ]
+        },
+        "action": {
+          "enum": [
+            "CONTACT",
+            "INVESTIGATE",
+            "RADAR",
+            "DISCARD"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "POTENTIAL_SUPERVISOR",
+            "SCIENTIFIC_REFERENCE",
+            "DISCOVERY_LEAD"
+          ]
+        },
+        "geography": {
+          "$ref": "#/$defs/geography"
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{3,}$"
+          },
+          "uniqueItems": true
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "route": {
+                "enum": [
+                  "EXPERTISE_TO_NEW_METHOD",
+                  "METHOD_TO_NEW_DOMAIN",
+                  "DOMAIN_TO_NEW_METHOD",
+                  "INTEGRATED_BRIDGE",
+                  "DIRECT_CONTINUITY",
+                  "ADJACENT_METHODOLOGY",
+                  "UNRESOLVED"
+                ]
+              },
+              "claim_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][0-9]{3,}$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "route",
+              "claim_ids"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 3
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unknown_question_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{3,}$"
+          },
+          "uniqueItems": true
+        },
+        "stop_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_pending": {
+          "type": "boolean"
+        },
+        "semantic_receipt_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "scientific_relevance",
+        "relevance_claim_ids",
+        "supervision",
+        "opportunity",
+        "outreach_readiness",
+        "action",
+        "purpose",
+        "geography",
+        "claim_ids",
+        "routes",
+        "rationale",
+        "next_action",
+        "unknown_question_ids",
+        "stop_reason",
+        "review_pending",
+        "semantic_receipt_path"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "at",
+        "operation",
+        "detail"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "phd-research/3.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "recent_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "model_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "ACTIVE",
+        "COMPLETE",
+        "COMPLETE_WITH_UNCERTAINTY",
+        "REVIEW_PENDING"
+      ]
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "destination": {
+      "$ref": "#/$defs/destination"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subject"
+      },
+      "minItems": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/decision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "objective_snapshot": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "const": "scientific-objective.md"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_origin": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contract": {
+              "enum": [
+                "phd-research/2.0.2",
+                "phd-research/2.0.3"
+              ]
+            },
+            "run_json_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "snapshot_path": {
+              "const": "origins/run.json"
+            },
+            "receipt_path": {
+              "const": "semantic_reviews/evidence-origin.json"
+            }
+          },
+          "required": [
+            "run_id",
+            "contract",
+            "run_json_sha256",
+            "snapshot_path",
+            "receipt_path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "contract",
+    "run_id",
+    "request",
+    "mode",
+    "created_at",
+    "updated_at",
+    "as_of",
+    "recent_from",
+    "model_label",
+    "state",
+    "budget",
+    "policy",
+    "destination",
+    "subjects",
+    "questions",
+    "actions",
+    "sources",
+    "claims",
+    "decision",
+    "events",
+    "objective_snapshot",
+    "evidence_origin"
+  ],
+  "additionalProperties": false
+}

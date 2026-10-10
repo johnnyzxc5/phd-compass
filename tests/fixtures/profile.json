@@ -1,0 +1,13 @@
+{
+  "contract": "phd-compass-profile/1",
+  "confirmed": false,
+  "display_name": "Example Candidate",
+  "language": "en",
+  "research_question": "How can interpretable models connect experiments with new methodological insights?",
+  "background": "Fictional master's project in quantitative research. This is a synthetic test fixture.",
+  "contributions": "Experience designing controlled experiments and reproducible analyses.",
+  "learning_goals": "Learn a new modeling approach and connect it to experimental practice.",
+  "methods": "Interpretable modeling, uncertainty and experimental design.",
+  "anchors": [{"title": "Fictional project connecting models and experiments", "reaction": "POSITIVE", "reason": "The method and experimental question teach complementary skills."}],
+  "budgets": {"A": 12, "B": 8, "C": 12}
+}

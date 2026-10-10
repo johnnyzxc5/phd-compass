@@ -1,0 +1,9 @@
+{
+  "source": "CURRENT_USER_INSTRUCTION",
+  "user_instruction": "Synthetic regression policy only: one country has a fictional institution exception. This is not a candidate's default policy.",
+  "recorded_on": "2026-01-01",
+  "excluded_country_codes": [],
+  "restricted_region_country_codes": ["SA"],
+  "allowed_region_institutions": ["Example Allowed University"],
+  "override_instruction": null
+}

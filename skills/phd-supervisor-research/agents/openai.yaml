@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD Compass Research"
+  short_description: "Research PhD supervisors from your calibrated profile"
+  default_prompt: "Use $phd-supervisor-research to find or research potential PhD supervisors for my confirmed local profile."

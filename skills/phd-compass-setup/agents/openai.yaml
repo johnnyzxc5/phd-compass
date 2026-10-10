@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD Compass Setup"
+  short_description: "Install and calibrate your personal PhD search compass"
+  default_prompt: "Use $phd-compass-setup to install PhD Compass and interview me to calibrate my research direction and practical preferences."
