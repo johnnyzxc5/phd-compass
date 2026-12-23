@@ -8,13 +8,7 @@ A ranking can't tell you. It doesn't know what question makes you curious, what 
 
 PhD Compass starts there. It is a small program that runs on your own computer and opens in your browser. First it interviews you. Then you add the names that you come across, and your AI agent reads their work and comes back with evidence: the exact sentences, and where it found them. You decide who to write to.
 
-```mermaid
-flowchart LR
-  A[You answer<br>an interview] --> B[You add a name<br>that looks interesting]
-  B --> C[Your agent reads<br>their work]
-  C --> D[Five separate answers,<br>with evidence]
-  D --> E[You decide<br>who to write to]
-```
+![You answer an interview and add a name that interests you. Your agent reads their work and gives five answers with evidence. You decide who to write to](docs/images/how-it-works.svg)
 
 It works for any field of research.
 

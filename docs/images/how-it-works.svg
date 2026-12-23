@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112" role="img" aria-labelledby="t d">
+<title id="t">How PhD Compass works</title>
+<desc id="d">You answer an interview → You add a name that interests you → Your agent reads their work → Five answers with evidence → You decide who to write to</desc>
+<rect width="900" height="112" rx="12" fill="#ffffff"/>
+<g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="16.0" y="20" width="149.6" height="72" rx="10" fill="#eef4fb" stroke="#257de0" stroke-width="1.5"/>
+<text x="90.8" y="50" text-anchor="middle" font-size="15" fill="#1f2328">You answer</text>
+<text x="90.8" y="72" text-anchor="middle" font-size="15" fill="#1f2328">an interview</text>
+<path d="M168.6 56 H180.6 V56 H185.6" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M192.6 56 l-9 -5 v10 z" fill="#8c959f"/>
+<rect x="195.6" y="20" width="149.6" height="72" rx="10" fill="#eef4fb" stroke="#257de0" stroke-width="1.5"/>
+<text x="270.4" y="50" text-anchor="middle" font-size="15" fill="#1f2328">You add a name</text>
+<text x="270.4" y="72" text-anchor="middle" font-size="15" fill="#1f2328">that interests you</text>
+<path d="M348.2 56 H360.2 V56 H365.2" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M372.2 56 l-9 -5 v10 z" fill="#8c959f"/>
+<rect x="375.2" y="20" width="149.6" height="72" rx="10" fill="#eef4fb" stroke="#257de0" stroke-width="1.5"/>
+<text x="450" y="50" text-anchor="middle" font-size="15" fill="#1f2328">Your agent</text>
+<text x="450" y="72" text-anchor="middle" font-size="15" fill="#1f2328">reads their work</text>
+<path d="M527.8 56 H539.8 V56 H544.8" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M551.8 56 l-9 -5 v10 z" fill="#8c959f"/>
+<rect x="554.8" y="20" width="149.6" height="72" rx="10" fill="#eef4fb" stroke="#257de0" stroke-width="1.5"/>
+<text x="629.6" y="50" text-anchor="middle" font-size="15" fill="#1f2328">Five answers</text>
+<text x="629.6" y="72" text-anchor="middle" font-size="15" fill="#1f2328">with evidence</text>
+<path d="M707.4 56 H719.4 V56 H724.4" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M731.4 56 l-9 -5 v10 z" fill="#8c959f"/>
+<rect x="734.4" y="20" width="149.6" height="72" rx="10" fill="#dcebfc" stroke="#257de0" stroke-width="1.5"/>
+<text x="809.2" y="50" text-anchor="middle" font-size="15" fill="#1f2328">You decide</text>
+<text x="809.2" y="72" text-anchor="middle" font-size="15" fill="#1f2328">who to write to</text>
+</g>
+</svg>

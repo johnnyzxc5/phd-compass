@@ -8,13 +8,7 @@ Un ranking no te lo puede decir. No sabe qué pregunta te da curiosidad, qué sa
 
 PhD Compass empieza por ahí. Es un programa pequeño que funciona en tu computadora y se abre en el navegador. Primero te entrevista. Después añades los nombres que vas encontrando, y tu agente de IA lee su trabajo y vuelve con evidencia: las frases exactas y dónde las encontró. A quién escribir lo decides tú.
 
-```mermaid
-flowchart LR
-  A[Respondes<br>una entrevista] --> B[Añades un nombre<br>que te interesa]
-  B --> C[Tu agente lee<br>su trabajo]
-  C --> D[Cinco respuestas separadas,<br>con evidencia]
-  D --> E[Tú decides<br>a quién escribir]
-```
+![Respondes una entrevista y añades un nombre que te interesa. Tu agente lee su trabajo y da cinco respuestas con evidencia. Tú decides a quién escribir](docs/images/how-it-works.es.svg)
 
 Sirve para cualquier área de investigación.
 
