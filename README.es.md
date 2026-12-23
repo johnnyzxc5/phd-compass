@@ -81,6 +81,7 @@ Por ahora, solo **Codex y Antigravity** pueden producir respuestas revisadas, po
 * No envía correos ni solicitudes. A las personas les escribes tú.
 * No predice si alguien te va a responder, a aceptar o si tiene financiación.
 * Muestra de dónde sale cada afirmación. Eso no la hace cierta, así que lee los artículos antes de escribir.
+* Si una página no se puede abrir, la respuesta queda como desconocida. Nunca cuenta en contra de la persona.
 * El programa es gratuito y no necesita claves. Tu agente puede necesitar su propia cuenta y tener sus límites. Buscar en OpenAlex es opcional y puede necesitar una clave tuya.
 
 ## Tus datos

@@ -75,6 +75,7 @@ For now, only **Codex and Antigravity** can produce reviewed answers, because th
 * It does not send emails or applications. You write to people yourself.
 * It does not predict if somebody will answer you, accept you or have funding.
 * It shows where each statement comes from. That does not make the statement true, so read the papers before you write.
+* If a page can't be opened, the answer stays unknown. It never counts against the person.
 * The program is free and needs no key. Your agent may need its own account and have its own limits. Searching in OpenAlex is optional and may need your own key.
 
 ## Your data
