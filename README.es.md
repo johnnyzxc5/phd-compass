@@ -1,15 +1,43 @@
 # PhD Compass
 
-Un espacio local y de código abierto para encontrar supervisores de doctorado con quienes valga la pena tener una conversación científica.
+[English](README.md)
 
-Combina una entrevista de calibración, una skill de investigación con evidencia, herramientas ejecutables y un explorador en el navegador. Se adapta a tu área, preparación, intereses, lo que quieres aprender y tus restricciones. No incluye el perfil ni los datos del autor original.
+**Buscas un supervisor para tu doctorado. ¿Cómo sabes a quién vale la pena escribirle?**
 
-## Instalar
+Un ranking no te lo puede decir. No sabe qué pregunta te da curiosidad, qué sabes hacer ya ni qué quieres aprender.
 
-Necesitas Python 3.11 o posterior. Descarga o clona el repositorio y abre una terminal en su carpeta.
+PhD Compass empieza por ahí. Es un programa pequeño que funciona en tu computadora y se abre en el navegador. Primero te entrevista. Después añades los nombres que vas encontrando, y tu agente de IA lee su trabajo y vuelve con evidencia: las frases exactas y dónde las encontró. A quién escribir lo decides tú.
+
+```mermaid
+flowchart LR
+  A[Respondes<br>una entrevista] --> B[Añades un nombre<br>que te interesa]
+  B --> C[Tu agente lee<br>su trabajo]
+  C --> D[Cinco respuestas separadas,<br>con evidencia]
+  D --> E[Tú decides<br>a quién escribir]
+```
+
+Sirve para cualquier área de investigación.
+
+## Cinco preguntas en lugar de una nota
+
+| Pregunta | Ten en cuenta |
+|---|---|
+| ¿Su ciencia se acerca a lo que quieres hacer? | No basta con que el tema suene parecido. Deberías poder decir qué aportarías y qué aprenderías |
+| ¿Supervisa estudiantes de doctorado? | Hay investigadores excelentes que no lo hacen |
+| ¿Hay una plaza o financiación? | Si no encuentras una vacante, la ciencia es igual de interesante |
+| ¿Está en un lugar al que puedes ir? | Solo cuentan los límites que tú escribiste |
+| ¿Hay suficiente para escribir un buen primer mensaje? | Depende de la ciencia, la supervisión y el lugar. No depende de la vacante |
+
+El programa no las suma en un número. Una persona puede ser perfecta para tu investigación e imposible para tu vida, y conviene que veas las dos cosas.
+
+## Empezar
+
+Necesitas Python 3.11 o posterior.
 
 ```powershell
 # Windows
+git clone https://github.com/johnnyzxc5/phd-compass.git
+cd phd-compass
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe hub.py serve
@@ -17,27 +45,50 @@ python -m venv .venv
 
 ```bash
 # macOS / Linux
+git clone https://github.com/johnnyzxc5/phd-compass.git
+cd phd-compass
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python hub.py serve
 ```
 
-Abre el enlace local que aparece. Pulsa **English / Español**, responde la entrevista y confirma el resumen. Añade después una pista: un profesor, grupo o proyecto pendiente de investigar.
+Se abre el navegador con la entrevista. Pulsa **English / Español** para cambiar el idioma.
 
-Los datos personales quedan en `~/.phd-compass/`. Puedes cambiar esa ubicación con la variable de entorno `PHD_COMPASS_HOME`. La aplicación no requiere una API key de un modelo: usa el agente de IA que tú tengas, con sus propias condiciones de acceso. OpenAlex es opcional y puede requerir una clave o cuota propia.
+1. **Responde la entrevista.** Solo tres respuestas son obligatorias. La más importante es la primera: *robótica* es un tema en el que trabajan miles de profesores; *¿cómo puede un robot notar que está a punto de fallar?* es una pregunta, y ya descarta a la mayoría.
+2. **Añade una pista:** un profesor, un grupo o un proyecto que te llamó la atención. Al principio todo aparece como *sin evaluar*, y es lo correcto, porque nadie ha comprobado nada.
+3. **Pídele a tu agente que la investigue** y lee sus respuestas con la evidencia al lado.
 
-## Pedírselo a un agente
+La [primera sesión explicada paso a paso](docs/first-session.md) está en inglés.
+
+## Deja que tu agente lea
+
+La entrevista y la lista funcionan sin IA. Para investigar a una persona necesitas un agente que pueda abrir páginas web y archivos, por ejemplo Codex. Puedes pedirle que lo instale todo:
 
 > Instala PhD Compass desde este repositorio en una carpeta separada. Lee AGENTS.md y docs/installation.md. Crea un entorno virtual e instala los requisitos y las dos skills sin reemplazar skills existentes. Usa phd-compass-setup para entrevistarme en español. Muéstrame el perfil y sus restricciones para que los confirme antes de investigar. Guarda mi perfil, evidencia y credenciales fuera de Git. Abre el explorador local cuando esté listo.
 
-Instalación de skills para Codex:
+O instalar tú las dos skills:
 
 ```bash
 python scripts/install.py --host codex
 ```
 
-Invoca `$phd-compass-setup` y después `$phd-supervisor-research`. La instalación también admite Claude y una carpeta explícita. La revisión con vinculación al transcript está implementada para **Codex y Antigravity**. Otros agentes pueden calibrar, mantener pistas y producir notas sin verificar; no deben saltarse esta validación para fabricar investigación revisada.
+Después usa **`$phd-compass-setup`** para la entrevista y **`$phd-supervisor-research`** para investigar un nombre. Para Claude Code existe `--host claude`, y para cualquier otro agente `--skill-dir`.
 
-La ciencia, supervisión, preparación para contacto, financiación, geografía y preferencias personales se evalúan por separado. Una vacante no es requisito para que la ciencia sea interesante. El sistema no manda correos ni solicitudes automáticamente y no predice aceptación.
+Por ahora, solo **Codex y Antigravity** pueden producir respuestas revisadas, porque el programa las comprueba con el registro de la conversación. Con otros agentes, también con Claude Code, puedes hacer la entrevista, mantener tu lista y guardar notas, que quedan marcadas como no verificadas.
 
-Documentación técnica y comandos: [README principal](README.md). Licencia: [MIT](LICENSE).
+## Lo que no hace
+
+* No envía correos ni solicitudes. A las personas les escribes tú.
+* No predice si alguien te va a responder, a aceptar o si tiene financiación.
+* Muestra de dónde sale cada afirmación. Eso no la hace cierta, así que lee los artículos antes de escribir.
+* El programa es gratuito y no necesita claves. Tu agente puede necesitar su propia cuenta y tener sus límites. Buscar en OpenAlex es opcional y puede necesitar una clave tuya.
+
+## Tus datos
+
+Tu perfil, tu lista y tus notas se quedan en una carpeta de tu computadora, `~/.phd-compass/`, fuera de este repositorio. Para usar otra carpeta, define `PHD_COMPASS_HOME` antes de abrir el programa. El programa solo acepta conexiones desde tu propia computadora. Cuando tu agente busca artículos, la búsqueda sí llega a servicios como OpenAlex o arXiv.
+
+## Más información
+
+El [README principal](README.md) enlaza la documentación completa, que está en inglés. Esta es la primera versión pública, v0.1.0. Viene de una herramienta privada de su autor y no incluye su perfil ni su lista de profesores.
+
+Licencia: [MIT](LICENSE).

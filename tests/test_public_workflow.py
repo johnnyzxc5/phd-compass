@@ -40,6 +40,13 @@ class LocalWorkspaceTests(unittest.TestCase):
         self.assertIn('Calibration is required', result.stderr)
         self.assertFalse((Path(self.temp.name) / 'run').exists())
 
+    def test_documented_help_of_each_tool_works(self):
+        self.confirm()
+        for tool in ('research', 'literature', 'qualify', 'preferences'):
+            result = subprocess.run([sys.executable, str(ROOT / 'hub.py'), tool, '--help'], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, tool + ': ' + result.stderr)
+            self.assertIn('usage:', result.stdout)
+
     def test_confirmation_required_fields_and_geography_are_explicit(self):
         value = profile.blank(); value['confirmed'] = True
         with self.assertRaises(ValueError):

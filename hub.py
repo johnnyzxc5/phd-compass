@@ -36,13 +36,15 @@ def main():
     for name in ('research', 'literature', 'preferences', 'qualify'):
         p = commands.add_parser(name, add_help=False, help='Pass arguments to the bundled tool')
         p.add_argument('args', nargs=argparse.REMAINDER)
-    args = parser.parse_args()
-    if args.command in ('research', 'literature', 'preferences', 'qualify'):
-        modules = {'research': 'research', 'literature': 'literature', 'preferences': 'preference_calibration', 'qualify': 'lead_qualification'}
+    modules = {'research': 'research', 'literature': 'literature', 'preferences': 'preference_calibration', 'qualify': 'lead_qualification'}
+    if len(sys.argv) > 1 and sys.argv[1] in modules:
+        # Hand over before parsing: argparse.REMAINDER rejects a leading option such as --help.
+        module = modules[sys.argv[1]]
         sys.path.insert(0, str(SCRIPTS))
-        sys.argv = [modules[args.command]] + args.args
-        importlib.import_module(modules[args.command]).main()
+        sys.argv = [module] + sys.argv[2:]
+        importlib.import_module(module).main()
         return
+    args = parser.parse_args()
     if args.command == 'init':
         profile.home().mkdir(parents=True, exist_ok=True)
         output = {'workspace': str(profile.home()), 'calibration_required': not profile.load()['confirmed']}
